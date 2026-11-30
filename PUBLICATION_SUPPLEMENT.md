@@ -33,4 +33,4 @@ At 25% acceptance and 19/192 reserved review slots (9.90%), FAR was 24.84% for J
 
 ## Public-source preparation
 
-Code is packaged with an MIT license. Dataset-derived annotations and snapshots retain separate CC-BY-4.0 attribution. Receipt images are excluded from the public package; the download/preparation script and source revision are included. Gold and labels stay in separate files and are read only by offline evaluation. The full private reproducibility archive retains the processed images. Public GitHub publication is still pending; no repository URL is claimed here.
+Code is packaged with an MIT license. Dataset-derived annotations and snapshots retain separate CC-BY-4.0 attribution. Receipt images are excluded from the public package; the download/preparation script and source revision are included. Gold and labels stay in separate files and are read only by offline evaluation. The full private reproducibility archive retains the processed images. Public repository: https://github.com/AlenKabdislam/eventum-jev-benchmark . The source tree and reproducibility snapshots are distributed as eventum-source.zip.

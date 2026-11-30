@@ -1,9 +1,33 @@
 # Eventum — Jev Document AI Benchmark
 
-Receipt-extraction validation benchmark comparing Jev 1.14.0 with gpt-4.1-mini-2025-04-14 on 192 SROIE test receipts.
+Reproducible receipt-extraction validation benchmark: Jev 1.14.0 versus gpt-4.1-mini-2025-04-14 on SROIE.
 
-At 25% acceptance, FAR was 24.84% versus 21.57%; the paired 95% difference interval includes zero. This run supports similar performance. Validation uses annotated OCR transcripts, potentially cleaner than production OCR.
+## Results
 
-See PUBLICATION_SUPPLEMENT.md for costs, latency, run dates, exact models and limitations.
+On 192 test receipts at 25% acceptance and 19/192 reserved review slots (9.90%), FAR was 24.84% for Jev and 21.57% for the baseline. The paired 95% difference interval is −4.27 to +10.67 percentage points, supporting similar performance on this run. FAR means incorrect accepted candidates divided by all incorrect candidates. Remaining unaccepted/unreviewed cases are deferred. Retries are excluded.
 
-The source package has been prepared but is not yet uploaded. This repository currently contains publication documentation only. Code license: MIT. Dataset-derived material retains separate CC-BY-4.0 attribution when distributed.
+The baseline uses forced-choice token probabilities and Platt calibration fitted on 64 development receipts only. Both validators receive the same candidate fields and annotated OCR evidence. Annotated OCR can be cleaner than production OCR. Strict field matching, numerical handling and other limitations are documented in [REPORT.md](REPORT.md).
+
+![FAR versus acceptance with reserved review slots](far-acceptance-review10.png)
+
+See [short summary](SHORT_SUMMARY.md), [full report](REPORT.md), [costs, latency and run dates](PUBLICATION_SUPPLEMENT.md), and the [full ranking curve](far-acceptance-ranking.png). CSV curve data is included alongside the charts.
+
+## Source code and offline reproduction
+
+The complete source tree, tests, frozen configuration, processed text inputs, separate gold labels, raw validator checkpoints and evaluation outputs are in [eventum-source.zip](eventum-source.zip). Download and extract this archive before running:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[benchmark]'
+python -m unittest discover -s tests -v
+python -m jevbench.second_report experiment-v2
+```
+
+The source is distributed as an archive in this repository; unpacking restores the Python package and experiment directory structure. Offline evaluation does not call paid APIs. Receipt images are excluded; the pinned data preparation script and instructions for a new extraction run are included. Gold/labels are separated from provider inputs and used only by offline evaluation.
+
+## Licensing and credentials
+
+Original code: [MIT](LICENSE), copyright Alen Kabdislam. Dataset-derived material: separately attributed CC-BY-4.0; see experiment-data/ATTRIBUTION.md inside the source archive. No API keys or receipt images are bundled. New API calls require OPENAI_API_KEY and TYPESAFE_API_KEY in process environment variables.
+
+No Jev price or cost advantage is claimed: its responses omitted cost_usd. OpenAI cost is a recorded-usage estimate, not an invoice. Latency measurements cover successful client requests in separate paced inference windows.
