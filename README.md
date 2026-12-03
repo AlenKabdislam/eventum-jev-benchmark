@@ -30,4 +30,5 @@ The source is distributed as an archive in this repository; unpacking restores t
 
 Original code: [MIT](LICENSE), copyright Alen Kabdislam. Dataset-derived material: separately attributed CC-BY-4.0; see experiment-data/ATTRIBUTION.md inside the source archive. No API keys or receipt images are bundled. New API calls require OPENAI_API_KEY and TYPESAFE_API_KEY in process environment variables.
 
-No Jev price or cost advantage is claimed: its responses omitted cost_usd. OpenAI cost is a recorded-usage estimate, not an invoice. Latency measurements cover successful client requests in separate paced inference windows.
+The Jev cost estimate was added on 2026-12-03 from recorded tokens and the published tariff: **$0.0351 per 1,000 validation decisions**, versus **$0.2033** for GPT-4.1 mini (about 5.79 times lower estimated validation API cost). See [the calculation and pricing source](PUBLICATION_SUPPLEMENT.md). The original report and source ZIP preserve historical API records; this dated supplement supersedes their unknown-cost entries. OpenAI cost is a recorded-usage estimate, not an invoice. Latency measurements cover successful client requests in separate paced inference windows.
+
