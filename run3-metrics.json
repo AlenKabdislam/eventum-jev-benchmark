@@ -1,0 +1,61 @@
+{
+  "jev": {
+    "n": 192,
+    "incorrect_candidates": 110,
+    "accepted": 48,
+    "false_accepts": 7,
+    "far": 0.06363636363636363,
+    "accepted_error_rate": 0.14583333333333334,
+    "acceptance_rate": 0.25,
+    "review_count": 19,
+    "review_rate": 0.09895833333333333,
+    "binary_accuracy": 0.875,
+    "binary_macro_f1": 0.8733369983507422,
+    "brier": 0.09573913615954582,
+    "ece10": 0.036852696862595555,
+    "distinct_scores": 64,
+    "extreme_score_count": 0,
+    "p95_client_latency_ms": 5829.687308000302,
+    "cost_per_1000_usd": 0.0349698125,
+    "mean_client_latency_ms": 4182.580662953123,
+    "field_auc": {
+      "company": 0.9906005859375,
+      "date": 0.9874603174603175,
+      "total": 0.770150200973133
+    }
+  },
+  "openai": {
+    "n": 192,
+    "incorrect_candidates": 110,
+    "accepted": 48,
+    "false_accepts": 17,
+    "far": 0.15454545454545454,
+    "accepted_error_rate": 0.3541666666666667,
+    "acceptance_rate": 0.25,
+    "review_count": 19,
+    "review_rate": 0.09895833333333333,
+    "binary_accuracy": 0.765625,
+    "binary_macro_f1": 0.7654659464154836,
+    "brier": 0.16079417830551038,
+    "ece10": 0.023229073125323595,
+    "distinct_scores": 7,
+    "extreme_score_count": 0,
+    "p95_client_latency_ms": 6819.614061999346,
+    "cost_per_1000_usd": 0.24250000000000002,
+    "mean_client_latency_ms": 5148.632283901054,
+    "field_auc": {
+      "company": 0.69708251953125,
+      "date": 1.0,
+      "total": 0.6521049291305268
+    }
+  },
+  "paired_bootstrap": {
+    "iterations": 5000,
+    "seed": 1118,
+    "far_difference_jev_minus_openai_percentile95": [
+      -0.17272727272727273,
+      -0.009345794392523364
+    ],
+    "method": "Paired receipt resampling conditional on fixed batch routing tables. Quotas are not reselected inside replicates."
+  }
+}

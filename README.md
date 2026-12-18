@@ -2,7 +2,11 @@
 
 Reproducible receipt-extraction validation benchmark: Jev 1.14.0 versus gpt-4.1-mini-2025-04-14 on SROIE.
 
-## Results
+## Run 3 — latest results
+
+The December 9, 2026 run evaluated 192 held-out SROIE receipts. At 25% acceptance and 19 reserved review slots, Jev 1.14.0 accepted 7 of 110 incorrect extractions (6.36%), and GPT-4.1 mini accepted 17 (15.45%). The paired 95% interval for the FAR difference was −17.27 to −0.93 percentage points. See [the Run 3 report](RUN3.md), [metrics](run3-metrics.json), [acceptance curve](run3-far-acceptance-ranking.png), and [source and complete results](eventum-run3-code-and-results.zip).
+
+## Run 2 — historical results
 
 On 192 test receipts at 25% acceptance and 19/192 reserved review slots (9.90%), FAR was 24.84% for Jev and 21.57% for the baseline. The paired 95% difference interval is −4.27 to +10.67 percentage points, supporting similar performance on this run. FAR means incorrect accepted candidates divided by all incorrect candidates. Remaining unaccepted/unreviewed cases are deferred. Retries are excluded.
 
